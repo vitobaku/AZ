@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vito sifarişi: toy, gəzinti, qrup gedişi | Vito Bakı</title>
+<meta name="description" content="8 nəfərlik Mercedes Vito sifarişi: toy, mərasim, gəzinti və iş səfəri üçün bir və ya bir neçə günlük, yalnız gediş və ya gediş-gəliş.">
+<link rel="canonical" href="https://vitobaku.github.io/AZ/toplu.html">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bakı–Göyçay sərnişin və bağlama daşıma">
+<meta property="og:description" content="Operativ, dəqiq, məsuliyyətli. WhatsApp: 055 650 50 60">
+<meta property="og:url" content="https://vitobaku.github.io/AZ/toplu.html">
+<meta property="og:image" content="https://vitobaku.github.io/AZ/og-image.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+<button class="theme" id="theme" aria-label="Gecə rejimi">🌙</button>
+<nav class="nav"><a href="index.html">Ana səhifə</a><a href="sifaris.html">Sifariş</a><a href="baglama.html">Bağlama</a><a href="toplu.html" aria-current="page">Toplu sifariş</a><a href="melumat.html">Məlumat</a><a href="elaqe.html">Əlaqə</a></nav>
+<main><section><div class="wrap">
+<h2>Toplu sifariş</h2>
+<p class="lead">8 nəfərlik Mercedes Vito-nu qrup üçün sifariş edin: toy, mərasim, gəzinti, iş səfəri və ya ailəvi gediş. Bir günlük və ya bir neçə günlük.</p>
+<p class="lbl">1. İstiqamət</p>
+<div class="seg" id="seg"><button data-d="g2b" aria-pressed="true">Göyçaydan Bakıya</button><button data-d="b2g" aria-pressed="false">Bakıdan Göyçaya</button><button data-d="x" aria-pressed="false">Digər marşrut<small>Özünüz yazın</small></button></div>
+<p class="lbl">2. Götürüləcək yer</p>
+<p class="hint">“Mənim yerim” düyməsinə basın və ya xəritədə yerə toxunun.</p>
+<div id="map"></div>
+<div class="btns locb"><button type="button" class="btn ph" id="gps">📍 Mənim yerim</button></div>
+<p class="hint" id="lst" role="status">Konum hələ seçilməyib.</p>
+<p class="lbl">3. Gedəcəyiniz ünvan</p>
+<select class="find" id="ray" aria-label="Bakı rayonu"></select>
+<input class="find" id="to" maxlength="100" aria-label="Gedəcəyiniz ünvan">
+<p class="lbl">4. Gediş növü və vaxtı</p>
+<div class="seg" id="trip"><button data-t="1" aria-pressed="true">Yalnız gediş</button><button data-t="2" aria-pressed="false">Gediş-gəliş</button></div>
+<div id="lenw" hidden><div class="seg" id="len"><button data-l="1" aria-pressed="true">Bir günlük</button><button data-l="n" aria-pressed="false">Bir neçə günlük</button></div></div>
+<p><label>Gediş tarixi<br><input class="find" type="date" id="d1"></label></p>
+<p id="d2w" hidden><label>Geri dönüş tarixi<br><input class="find" type="date" id="d2"></label></p>
+<p><label>Gediş saatı<br><select class="find" id="tm"></select></label></p>
+<p class="lbl">5. Sərnişin sayı</p>
+<div class="chips" id="cnt" role="group" aria-label="Sərnişin sayı"></div>
+<div class="panel"><div class="ctl"><div class="btns"><a class="btn wa" id="send" target="_blank" rel="noopener">WhatsApp-da sifariş et</a></div></div>
+<div class="prev"><b>Göndəriləcək mesaj:</b><br><span id="prev" style="white-space:pre-line"></span></div></div>
+</div></section></main>
+<footer>Bakı~Göyçay · Sərnişin daşınması xidməti</footer>
+
+<div class="bar"><a class="btn wa" href="tel:+994556505060">Zəng et</a><a class="btn ph" href="toplu.html">Sifariş et</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="common.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="toplu.js"></script>
+</body>
+</html>

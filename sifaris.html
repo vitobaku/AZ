@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bakı–Göyçay sifariş | Vito Bakı</title>
+<meta name="description" content="Göyçay–Bakı və Bakı–Göyçay reysinə yer sifarişi. Konumu xəritədə seçin, WhatsApp ilə göndərin.">
+<link rel="canonical" href="https://vitobaku.github.io/AZ/sifaris.html">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bakı–Göyçay sərnişin və bağlama daşıma">
+<meta property="og:description" content="Operativ, dəqiq, məsuliyyətli. WhatsApp: 055 650 50 60">
+<meta property="og:url" content="https://vitobaku.github.io/AZ/sifaris.html">
+<meta property="og:image" content="https://vitobaku.github.io/AZ/og-image.jpg?v=4">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+<button class="theme" id="theme" aria-label="Gecə rejimi">🌙</button>
+<nav class="nav"><a href="index.html">Ana səhifə</a><a href="sifaris.html" aria-current="page">Sifariş</a><a href="baglama.html">Bağlama</a><a href="toplu.html">Toplu sifariş</a><a href="melumat.html">Məlumat</a><a href="elaqe.html">Əlaqə</a></nav>
+<main>
+<section id="unvan">
+<div class="wrap">
+<h2>Sərnişin sifarişi</h2>
+<p class="lead">Göyçay–Bakı reysində yer sifariş edin. Bağlama göndərmək üçün <a href="baglama.html"><b>Bağlama çatdırılması</b></a> səhifəsinə keçin.</p>
+<div class="fold open"><div>
+<div style="padding-top:2.2rem">
+<p class="lbl" id="st1">1. İstiqamət</p>
+<div class="seg" id="seg"><button data-d="g2b" aria-pressed="true">Göyçaydan Bakıya<small>Çıxış saatı: 07:00 (səhər)</small></button><button data-d="b2g" aria-pressed="false">Bakıdan Göyçaya<small>Çıxış saatı: 13:00 (günorta)</small></button></div>
+<p class="lbl">2. Götürüləcək yer</p>
+<p class="hint">“Mənim yerim” düyməsinə basın və ya xəritədə yerə toxunun. Sancağı sürüşdürmək olar.</p>
+<div id="map"></div>
+<div class="btns locb"><button type="button" class="btn ph" id="gps">📍 Mənim yerim</button></div>
+<p class="hint" id="lst" role="status">Konum hələ seçilməyib.</p>
+<div id="gbox"><p class="lbl">3. Göyçayda gedəcəyiniz ünvan</p>
+<input class="find" id="gi" type="text" maxlength="80" placeholder="Kənd, küçə və ya prospekt" aria-label="Göyçayda ünvan" style="max-width:520px"></div>
+<div id="bbox"><p class="lbl">3. Bakıda gedəcəyiniz ünvan: rayonu seçin</p>
+<div class="stops" id="rayons" role="group" aria-label="Rayonlar"></div>
+<p class="lbl">Yaxın metro stansiyası və ya qəsəbə</p>
+<div class="stops" id="points" role="group" aria-label="Metro və qəsəbələr" style="margin-bottom:.6rem"></div>
+<p class="hint">🚇 metro · 🏘️ qəsəbə · 🏙️ şəhər · 📍 ərazi · ★ əsas xidmət ünvanı</p>
+</div>
+<p class="lbl">4. Gediş tarixi</p>
+<div class="week" id="week" role="group" aria-label="Cari həftə"></div>
+<div class="mon"><div class="mh"><button id="pv" aria-label="Əvvəlki ay">‹</button><span id="mt"></span><button id="nx" aria-label="Növbəti ay">›</button></div><div class="mg" id="mg"></div></div>
+<div class="panel">
+<div>
+<div class="pick" id="pick"><span id="from"></span><span class="arr">→</span><span id="to"></span></div>
+<p id="note" style="color:#c3cde2;margin:.6rem 0 0"></p>
+</div>
+<div class="ctl">
+<div class="row"><span>Çıxış saatı</span><b id="tm"></b></div>
+<div class="row" id="prow"><span>Sərnişin sayı</span><div class="step"><button id="m" aria-label="Azalt">−</button><output id="n">1</output><button id="p" aria-label="Artır">+</button></div></div>
+<div class="btns"><a class="btn wa" id="send" href="#" target="_blank" rel="noopener">WhatsApp-da sifariş et</a></div>
+</div>
+<div class="prog" style="grid-column:1/-1"><div class="pb"><i id="pbar"></i></div><small id="ptxt"></small></div>
+<div class="prev"><b>WhatsApp üzərindən göndəriləcək mesaj:</b><br><span id="prev"></span></div>
+</div>
+</div>
+</div></div>
+</div>
+</section>
+</main>
+<footer>Bakı~Göyçay · Sərnişin daşınması xidməti</footer>
+
+<div class="bar"><a class="btn wa" href="tel:+994556505060">Zəng et</a><a class="btn ph" id="bsf" href="#unvan">Sifariş et</a></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="common.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="sifaris.js"></script>
+</body>
+</html>
